@@ -1,0 +1,45 @@
+[gd_scene load_steps=10 format=3 uid="uid://b68kpxj7n2osk"]
+
+[ext_resource type="Texture2D" uid="uid://k3ajigmleyfc" path="res://Material Freeway/wallpaperfreeway.png" id="1_8avr0"]
+[ext_resource type="Script" uid="uid://15unyank048k" path="res://cenas/node.gd" id="1_fpwi2"]
+[ext_resource type="PackedScene" uid="uid://een2pdufod4l" path="res://cenas/player.tscn" id="2_wohxh"]
+[ext_resource type="PackedScene" uid="uid://t8qjkdcrv373" path="res://cenas/linha_chegada.tscn" id="3_lurug"]
+[ext_resource type="PackedScene" uid="uid://cvcd0jijfgs4" path="res://cenas/hud.tscn" id="5_qx6eb"]
+[ext_resource type="AudioStream" uid="uid://dvv6kfj07stnm" path="res://Material Freeway/sons/tema.wav" id="6_5jcr5"]
+[ext_resource type="AudioStream" uid="uid://dtu8vhuvwslm6" path="res://Material Freeway/sons/ponto.wav" id="7_7hu5j"]
+[ext_resource type="AudioStream" uid="uid://3rrgk7nilmi4" path="res://Material Freeway/sons/ganhou.wav" id="8_p2n4s"]
+
+[sub_resource type="GDScript" id="GDScript_fpwi2"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_fpwi2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8avr0")
+centered = false
+
+[node name="LinhaChegada" parent="." instance=ExtResource("3_lurug")]
+position = Vector2(640, 64)
+
+[node name="Player" parent="." instance=ExtResource("2_wohxh")]
+position = Vector2(640, 689)
+script = SubResource("GDScript_fpwi2")
+
+[node name="HUD" parent="." instance=ExtResource("5_qx6eb")]
+
+[node name="Timercarrosrapidos" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="timercarroslentos" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="audiotema" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_5jcr5")
+
+[node name="audioponto" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_7hu5j")
+
+[node name="audiovitoria" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_p2n4s")
